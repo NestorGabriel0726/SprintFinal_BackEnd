@@ -1,0 +1,47 @@
+<section id="contato" class="secao-contato">
+  <div class="contato-header">
+    <h2>Agende sua visita</h2>
+    <p class="subtitulo">Estamos te esperando para dar aquele trato no visual</p>
+  </div>
+
+  <div class="contato-container">
+
+    <div class="contato-info">
+      <div class="info-item">
+        <span class="icone">📍</span>
+        <p><strong>Endereço:</strong><br> R. Luis Martins Catharino Gordilho, 77 - Fazenda Grande III, Salvador - BA</p>
+      </div>
+
+      <div class="info-item">
+        <span class="icone">⏰</span>
+        <div>
+          <p><strong>Horário de funcionamento:</strong></p>
+          @if (expediente(); as dias) {
+            @for (dia of dias; track dia) {
+              <p>{{ dia }}</p>
+            } @empty {
+              <p>Sem expediente cadastrado.</p>
+            }
+            @if (dias.length) { <p>Consulte a agenda para confirmar a disponibilidade na data.</p> }
+          } @else if (falhou()) {
+            <p>Confirme os horários pelo WhatsApp.</p>
+          } @else {
+            <p>Consultando horários…</p>
+          }
+        </div>
+      </div>
+
+      <div class="whatsapp-box">
+        <p><strong>Chame no WhatsApp para tirar suas dúvidas:</strong></p>
+        <a href="https://wa.me/5571983410546" target="_blank" rel="noopener" class="btn-whatsapp">
+          <i class="fa-brands fa-whatsapp"></i> ENVIAR MENSAGEM
+        </a>
+      </div>
+    </div>
+
+    <div class="mapa-box">
+            <iframe title="Localização da Maique Barber no mapa" src="https://maps.google.com/maps?q=R.%20Luis%20Martins%20Catharino%20Gordilho,%2077%20Fazenda%20Grande%20III&t=&z=15&ie=UTF8&iwloc=&output=embed" width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+
+  </div>
+</section>

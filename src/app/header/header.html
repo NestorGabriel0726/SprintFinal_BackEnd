@@ -1,0 +1,66 @@
+<header [class.header-escondido]="isHeaderEscondido">
+  <nav aria-label="Navegação principal">
+    <div class="logo">
+      <a href="#home" (click)="fecharMenu()" aria-label="Maique Barber, início">
+        <svg class="logo-marca" viewBox="0 0 1254 1254" width="90" height="90" aria-hidden="true" focusable="false">
+          <defs>
+            <!-- A luminância do JPEG vira transparência: o fundo azul some e os traços ficam. -->
+            <filter id="maique-tracos-header" color-interpolation-filters="sRGB">
+              <feColorMatrix type="matrix"
+                values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .25 .85 .08 0 -.19"
+                result="tracos"/>
+              <feMorphology in="tracos" operator="dilate" radius="3" result="tracos-legiveis"/>
+              <feFlood class="logo-tinta" result="tinta"/>
+              <feComposite in="tinta" in2="tracos-legiveis" operator="in"/>
+            </filter>
+          </defs>
+          <image href="imgs/maique-barber-logo.jpg" width="1254" height="1254" filter="url(#maique-tracos-header)"/>
+        </svg>
+      </a>
+    </div>
+
+    <button class="menu-toggle" [attr.aria-label]="isMenuAberto ? 'Fechar menu' : 'Abrir menu'" [attr.aria-expanded]="isMenuAberto" aria-controls="menu-principal" (click)="toggleMenu()">
+      <i class="fa-solid" [class.fa-bars]="!isMenuAberto" [class.fa-xmark]="isMenuAberto"></i>
+    </button>
+
+    <ul id="menu-principal" class="nav-links" [class.active]="isMenuAberto">
+      <li><a href="#home" (click)="fecharMenu()">HOME</a></li>
+      <li><a href="#servicos" (click)="fecharMenu()">SERVIÇOS</a></li>
+      <li><a href="#sobre" (click)="fecharMenu()">SOBRE NÓS</a></li>
+      <li><a href="#galeria" (click)="fecharMenu()">GALERIA</a></li>
+      <li><a href="#depoimentos" (click)="fecharMenu()">DEPOIMENTOS</a></li>
+      <li><a href="#contato" (click)="fecharMenu()">CONTATO</a></li>
+
+      <!-- Botão Dinâmico de Login / Agendamento / Painel -->
+      <li>
+        <a
+          [class]="estaLogado() ? 'nav-btn-agendar' : 'nav-btn-login'"
+          [routerLink]="destinoAcesso()"
+          (click)="fecharMenu()">
+          <ng-container *ngIf="!estaLogado()">
+            <i class="fa-solid fa-right-to-bracket"></i> Entrar / Cadastrar
+          </ng-container>
+          <ng-container *ngIf="estaLogado() && !ehBarbeiro()">
+            <i class="fa-regular fa-calendar-check"></i> Agendar agora
+          </ng-container>
+          <ng-container *ngIf="estaLogado() && ehBarbeiro()">
+            <i class="fa-solid fa-clipboard-list"></i> Painel
+          </ng-container>
+        </a>
+      </li>
+
+      <!-- Botão de Logout (Aparece apenas quando logado) -->
+      <li *ngIf="estaLogado()">
+        <button class="nav-btn-logout" (click)="logout()">
+          <i class="fa-solid fa-right-from-bracket"></i> Sair
+        </button>
+      </li>
+
+      <li>
+        <button class="btn-theme-toggle" (click)="toggleTheme()" aria-label="Alternar tema">
+          <i class="fa-solid" [ngClass]="isLightMode ? 'fa-sun' : 'fa-moon'"></i>
+        </button>
+      </li>
+    </ul>
+  </nav>
+</header>

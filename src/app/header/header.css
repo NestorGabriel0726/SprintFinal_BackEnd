@@ -1,0 +1,309 @@
+/* ==========================================================================
+   HEADER - ESTILOS EXCLUSIVOS DO COMPONENTE (APENAS LANDING PAGE)
+   ========================================================================== */
+header {
+    background: color-mix(in srgb, var(--mb-bg) 95%, transparent);
+    backdrop-filter: blur(8px);
+    padding: 10px 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 2px solid var(--primaria);
+    transition: transform 0.8s ease-in-out, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Fallback seguro caso o navegador não suporte rgba com var */
+body:not(.light-mode) header { background: color-mix(in srgb, var(--mb-bg) 95%, transparent); }
+body.light-mode header { background: color-mix(in srgb, var(--mb-bg) 95%, transparent); }
+
+/* Troca a imagem de origem apenas quando o Light Mode estiver ativo */
+
+
+header.header-escondido {
+    transform: translateY(-100%);
+}
+
+header:hover {
+    border-bottom-color: var(--texto);
+    box-shadow: 0 4px 20px rgba(var(--mb-glow-rgb), 0.3);
+}
+
+nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.logo .logo-marca {
+    height: 90px;
+    transition: var(--transicao);
+}
+
+.logo .logo-marca:hover {
+    transform: scale(1.05);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+    margin-top: 15px;
+}
+
+nav ul li {
+    display: flex;
+    align-items: center;
+}
+
+nav ul li a {
+    color: var(--texto);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    transition: var(--transicao);
+    text-transform: uppercase;
+}
+
+nav ul li a:hover {
+    color: var(--primaria);
+}
+
+/* BOTÃO DE AGENDAR AGORA (LOGADO) */
+.nav-btn-agendar {
+    background-color: var(--primaria);
+    color: var(--mb-action-ink) !important;
+    font-weight: bold;
+    padding: 10px 18px !important;
+    border-radius: 4px;
+    letter-spacing: 1px;
+    transition: var(--transicao);
+    border: none;
+    cursor: pointer;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+}
+
+.nav-btn-agendar:hover {
+    background-color: var(--texto) !important;
+    color: var(--mb-action-ink) !important;
+    box-shadow: 0 0 15px rgba(var(--mb-glow-rgb), 0.4);
+}
+
+/* BOTÃO DE ENTRAR / CADASTRAR (DESLOGADO) */
+.nav-btn-login {
+    background: transparent;
+    color: var(--primaria) !important;
+    font-weight: bold;
+    padding: 9px 17px !important;
+    border-radius: 4px;
+    border: 1px solid var(--primaria);
+    letter-spacing: 1px;
+    transition: var(--transicao);
+    cursor: pointer;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+}
+
+.nav-btn-login:hover {
+    background-color: var(--primaria) !important;
+    color: var(--mb-action-ink) !important;
+    box-shadow: 0 0 15px rgba(var(--mb-glow-rgb), 0.4);
+}
+
+/* BOTÃO DE LOGOUT (DESLOGAR) */
+.nav-btn-logout {
+    background: transparent;
+    color: #ff4d4d !important; /* Vermelho moderno e suave */
+    font-weight: bold;
+    padding: 9px 17px !important;
+    border-radius: 4px;
+    border: 1px solid #ff4d4d;
+    letter-spacing: 1px;
+    transition: var(--transicao);
+    cursor: pointer;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+}
+
+.nav-btn-logout:hover {
+    background-color: #ff4d4d !important;
+    color: var(--mb-action-ink) !important;
+    box-shadow: 0 0 15px rgba(255, 77, 77, 0.4);
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--primaria);
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE EXCLUSIVA DO HEADER (MOBILE & DESKTOP)
+   ========================================================================== */
+@media (max-width: 768px) {
+    nav {
+        flex-direction: row;
+        width: 100%;
+    }
+
+    .logo {
+        flex: 1;
+        text-align: center;
+    }
+
+    .logo .logo-marca { max-height: 70px; }
+    nav ul { gap: 12px; flex-wrap: wrap; justify-content: center; }
+
+    .menu-toggle {
+        display: block;
+        z-index: 1001;
+        width: 12%;
+    }
+
+    nav ul.nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 70%;
+        height: 100vh;
+        height: 100dvh;
+        margin: 0;
+        padding-block: 56px max(12px, env(safe-area-inset-bottom));
+        background: var(--escura);
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: flex-start;
+        justify-content: safe center;
+        overflow-y: auto;
+        overscroll-behavior-y: contain;
+        transition: right 0.4s ease-in-out, background-color 0.3s ease;
+        box-shadow: -5px 0 15px rgba(0,0,0,0.2);
+        border-left: 2px solid var(--primaria);
+    }
+
+    nav ul.nav-links.active {
+        right: 0;
+    }
+
+    .nav-links li {
+        flex: 0 0 auto;
+        margin: 20px 0;
+        width: 100%;
+        text-align: center;
+        display: flex;
+        justify-content: center;
+    }
+
+    .nav-links a {
+        font-size: 1.4rem;
+    }
+
+    /* Modificado: Unificado para dar o mesmo comportamento responsivo ao botão de Logout */
+    .nav-btn-agendar, .nav-btn-login, .nav-btn-logout {
+        display: inline-block;
+        width: 80%;
+        padding: 15px 0 !important;
+        font-size: 1.1rem !important;
+    }
+}
+
+@media (min-width: 1024px) {
+    nav {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+    nav ul {
+        margin-top: 0;
+    }
+    .logo .logo-marca {
+        height: 90px;
+    }
+}
+
+.btn-theme-toggle {
+    background: none;
+    border: none;
+    color: var(--texto);
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-theme-toggle:hover {
+    color: var(--primaria);
+    transform: scale(1.1);
+}
+
+@media (max-width: 768px) {
+    .btn-theme-toggle {
+        font-size: 1.5rem;
+        margin: 15px 0;
+    }
+}
+
+.logo .logo-marca { width: auto; aspect-ratio: 1; }
+.logo-tinta { flood-color: var(--mb-ink); }
+header:focus-within { transform: none; }
+.nav-links .nav-btn-login { color: var(--mb-action-ink); }
+.nav-links .nav-btn-agendar { color: var(--primaria); }
+.nav-links .nav-btn-agendar:hover { color: var(--mb-action-ink) !important; }
+@media (max-width: 768px) {
+  .nav-links:not(.active) { display: none; }
+  .nav-links.active { visibility: visible; }
+}
+
+/* No celular, o cabeçalho ocupa sua altura real antes da abertura. */
+@media (max-width: 768px) {
+    :host { display: block; position: sticky; top: 0; z-index: 1000; }
+    header {
+        position: relative;
+        background: transparent;
+        backdrop-filter: none;
+    }
+
+    /* O desfoque fica numa camada irmã do menu, sem prender o painel ao cabeçalho. */
+    header::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: color-mix(in srgb, var(--mb-bg) 95%, transparent);
+        backdrop-filter: blur(8px);
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    /* Um transform, inclusive durante a animação, muda a referência de position: fixed. */
+    header:has(.nav-links.active) {
+        transform: none;
+        transition-property: background-color, border-color, box-shadow;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Captura os gestos fora do painel, sem mudar a aparência do fundo. */
+    header:has(.nav-links.active)::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        touch-action: none;
+    }
+
+    nav ul.nav-links {
+        z-index: 1;
+        touch-action: pan-y;
+        overscroll-behavior-y: none;
+    }
+}

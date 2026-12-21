@@ -1,0 +1,176 @@
+/* ==========================================================================
+   SEÇÃO CONTATO - ESTILOS EXCLUSIVOS DO COMPONENTE
+   ========================================================================== */
+.secao-contato {
+    background-color: var(--escura); /* Mantendo a identidade dinâmica */
+    padding: 80px 20px;
+    color: var(--texto);
+    transition: var(--transicao);
+}
+
+.contato-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.contato-header h2 {
+    font-size: 2.5rem;
+    color: var(--primaria);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.contato-header .subtitulo {
+    color: var(--texto);
+    opacity: 0.6;
+    font-size: 1rem;
+    transition: var(--transicao);
+}
+
+/* Layout em Grid / Flexbox */
+.contato-container {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.contato-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.info-item .icone {
+    float: left;
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.info-item p {
+    margin: 0;
+    color: var(--texto);
+    opacity: 0.7;
+    font-size: 1rem;
+    line-height: 1.6;
+    transition: var(--transicao);
+}
+
+.info-item strong {
+    color: var(--texto);
+    transition: var(--transicao);
+}
+
+/* Caixa de destaque do WhatsApp */
+.whatsapp-box {
+    margin-top: 15px;
+    background-color: var(--cinza-card); /* Fundo do container muda com o tema */
+    padding: 20px;
+    border-radius: 6px;
+    border-left: 4px solid #25D366;
+    transition: var(--transicao);
+}
+
+.whatsapp-box p {
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+    color: var(--texto);
+    opacity: 0.8;
+    transition: var(--transicao);
+}
+
+/* O BOTÃO COMPLETO E ESTILIZADO */
+.btn-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background-color: var(--primaria);
+    color: var(--escura) !important; /* Ajustado para dar excelente contraste com o azul */
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 4px;
+    transition: var(--transicao);
+    box-shadow: 0 4px 15px rgba(var(--mb-glow-rgb), 0.2);
+    width: fit-content;
+}
+
+.btn-whatsapp:hover {
+    background-color: var(--texto);
+    color: var(--escura) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(var(--mb-glow-rgb), 0.3);
+}
+
+.btn-whatsapp i {
+    font-size: 1.3rem;
+}
+
+/* Container do Mapa */
+.mapa-box {
+    flex: 1;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(var(--mb-glow-rgb), 0.15);
+    transition: var(--transicao);
+}
+
+.mapa-box iframe {
+    display: block;
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE (DESKTOP)
+   ========================================================================== */
+@media (min-width: 992px) {
+    .contato-container {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .contato-info, .mapa-box {
+        width: 50%;
+    }
+}
+
+@media (max-width: 768px) {
+    .secao-contato {
+        padding: 60px 15px;
+    }
+
+    .contato-header h2 {
+        font-size: 2rem;
+    }
+
+    .btn-whatsapp {
+        width: 100%;
+    }
+}
+
+/* Separação discreta entre o endereço e os horários. */
+.info-item + .info-item {
+    border-top: 1px solid rgba(var(--mb-glow-rgb), 0.26);
+    padding-top: 16px;
+}
+@media (max-width: 768px) {
+    #contato .contato-header h2 { letter-spacing: 1px; margin: 0 0 12px; }
+    .contato-header { margin-bottom: 25px; }
+    .contato-container { gap: 24px; }
+    .contato-info { gap: 16px; }
+    .whatsapp-box { margin-top: 4px; padding: 15px; }
+    .btn-whatsapp { padding-inline: 11px; letter-spacing: .4px; }
+}

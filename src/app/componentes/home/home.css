@@ -1,0 +1,69 @@
+#home {
+    min-height: 650px;
+
+    /* EFEITO BREAKOUT: Mantém a seção ocupando 100% da largura da tela */
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    max-width: none !important;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    /* GRADIENT REFINADO: Transição curtíssima e ultra suave nas bordas */
+    background:
+        linear-gradient(
+            to bottom,
+            var(--mb-hero-top, var(--escura)) 0%,
+            rgba(2, 20, 60, 0.64) 3%,     /* Esmaece muito rápido logo no topo */
+            rgba(2, 20, 60, 0.74) 15%,    /* Escurecimento sutil para o contraste do menu */
+            rgba(2, 20, 60, 0.64) 85%,    /* Proteção de contraste para o texto */
+            rgba(2, 20, 60, 0.68) 97%,   /* Começa a transição bem no finalzinho */
+            var(--escura) 100%         /* Funde suavemente com a próxima seção */
+        ),
+        url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&q=80&w=1470') no-repeat center center;
+    background-size: cover;
+
+    padding: 120px 20px;
+    transition: var(--transicao);
+    overflow: hidden;
+}
+
+#home h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    color: #c2d9ff;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    line-height: 1.1;
+    letter-spacing: 1px;
+}
+
+#home p {
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin-bottom: 35px;
+    color: #f4f4f4; /* Mantido claro para contraste perfeito sobre o centro escurecido */
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.8);
+    font-weight: 300;
+}
+
+/* Ajustes finos de responsividade */
+@media (max-width: 768px) {
+    #home {
+        --mb-hero-top: rgba(2, 20, 60, 0.64);
+        min-height: 500px;
+        padding-top: 150px;
+        padding-bottom: 80px;
+    }
+    #home h1 { font-size: 2.5rem; }
+}
+
+#home .btn-principal-home { --primaria: #b8d4ff; --mb-action-ink: #02143c; }
+#home .btn-principal-home:hover { color: #f5f4f2; }
