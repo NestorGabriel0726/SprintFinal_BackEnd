@@ -21,6 +21,19 @@ public sealed class Usuario
     public string Telefone { get; set; } = "";
     public string SenhaHash { get; set; } = "";
     public PapelUsuario Papel { get; set; } = PapelUsuario.Cliente;
+    public bool MembroEquipe { get; set; }
+    public bool AceitaReservas { get; set; }
+    public Guid VersaoSessao { get; set; }
+    public uint Xmin { get; set; }
+    public string? RecuperacaoHash { get; set; }
+    public DateTimeOffset? RecuperacaoExpiraEm { get; set; }
+    public DateTimeOffset? RecuperacaoSolicitadaEm { get; set; }
+    public string? ConfirmacaoEmailHash { get; set; }
+    public DateTimeOffset? ConfirmacaoEmailExpiraEm { get; set; }
+    public DateTimeOffset? ConfirmacaoEmailSolicitadaEm { get; set; }
+    public string? EmailPendente { get; set; }
+    public string? ConviteHash { get; set; }
+    public DateTimeOffset? ConviteExpiraEm { get; set; }
     public DateTimeOffset CriadoEm { get; set; }
     public ICollection<Agendamento> Agendamentos { get; set; } = new List<Agendamento>();
 }
@@ -38,6 +51,8 @@ public sealed class Servico
 /// <summary>Janela de expediente em horário local America/Bahia.</summary>
 public sealed class Expediente
 {
+    // Nulo mantém a agenda do titular e a compatibilidade com os dados antigos.
+    public Guid? BarbeiroId { get; set; }
     public Guid Id { get; set; }
     /// <summary>0=Domingo ... 6=Sábado (DateTime.DayOfWeek).</summary>
     public int DiaSemana { get; set; }
@@ -48,6 +63,8 @@ public sealed class Expediente
 
 public sealed class Bloqueio
 {
+    // Nulo mantém a agenda do titular e a compatibilidade com os dados antigos.
+    public Guid? BarbeiroId { get; set; }
     public Guid Id { get; set; }
     public DateTimeOffset InicioUtc { get; set; }
     public DateTimeOffset FimUtc { get; set; }
@@ -56,7 +73,10 @@ public sealed class Bloqueio
 
 public sealed class Agendamento
 {
+    // Nulo mantém a agenda do titular e a compatibilidade com os dados antigos.
+    public Guid? BarbeiroId { get; set; }
     public Guid Id { get; set; }
+    public Usuario? Barbeiro { get; set; }
     public Guid ClienteId { get; set; }
     public Usuario Cliente { get; set; } = null!;
     public Guid ServicoId { get; set; }

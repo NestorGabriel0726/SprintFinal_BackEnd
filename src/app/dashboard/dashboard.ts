@@ -1,24 +1,26 @@
 import { Component, OnInit, Inject, PLATFORM_ID, ChangeDetectorRef } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../login/auth.service';
 import { ModalDirective } from '../core/modal.directive';
 import { hojeNaBarbearia } from '../core/data-civil';
 import { AgendaService } from '../core/agenda.service';
 import { AgendamentoResponse } from '../core/api.models';
 import { ServicosPainel } from './servicos-painel';
+import { EquipePainel } from './equipe-painel';
 import { HorariosPainel } from './horarios-painel';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule, FormsModule, ModalDirective, ServicosPainel, HorariosPainel],
+  imports: [CommonModule, FormsModule, RouterLink, ModalDirective, ServicosPainel, HorariosPainel, EquipePainel],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css'
 })
 export class DashboardComponent implements OnInit {
   isLightMode = false;
+  podeAdministrar = false;
   barbeiroNome = 'Maique';
   dataFiltro = hojeNaBarbearia();
   cancelamentoPendente: AgendamentoResponse | null = null;

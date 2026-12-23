@@ -2,7 +2,7 @@
 
 ## 1. Descrição do projeto
 
-O Maique Barber é um sistema de agendamento para barbearia. O cliente cria uma conta, escolhe um serviço e reserva um horário. O barbeiro acompanha a agenda e gerencia serviços, preços, expediente e folgas.
+O Maique Barber é um sistema de agendamento para barbearia. O cliente cria uma conta, escolhe um serviço e reserva um horário. O barbeiro acompanha a agenda e gerencia serviços, preços, expediente e folgas. O responsável pela barbearia pode adicionar barbeiros por convite e definir quais profissionais recebem reservas. Clientes e barbeiros podem gerenciar seus dados na seção Minha conta.
 
 ## 2. Tecnologias utilizadas
 
@@ -33,3 +33,12 @@ Para testar a API localmente, instale o .NET SDK 10 e o PostgreSQL 16 ou superio
 - `PUT /api/clientes/me`: atualiza o nome e o telefone do próprio perfil.
 - `POST /api/agendamentos`: cria uma reserva para o cliente autenticado.
 - `DELETE /api/agendamentos/{id}`: cancela uma reserva sem apagá-la do histórico.
+- `GET /api/profissionais`: lista profissionais disponíveis.
+- `POST /api/barbeiro/equipe`: cria perfil de barbeiro e convite.
+- `POST /api/auth/convites/aceitar`: ativa o perfil convidado.
+- `GET /api/conta` e `PUT /api/conta`: consulta e atualiza os dados da própria conta.
+- `PUT /api/conta/senha`: altera a senha com autenticação.
+- `POST /api/conta/email`: solicita a alteração do e-mail.
+- `POST /api/auth/conta/recuperar-senha`: solicita recuperação de senha.
+
+A recuperação de senha e a confirmação de novo e-mail exigem configuração de um remetente no Resend. Os demais recursos não dependem desse serviço.

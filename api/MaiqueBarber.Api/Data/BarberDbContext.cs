@@ -19,6 +19,14 @@ public sealed class BarberDbContext(DbContextOptions<BarberDbContext> options) :
             e.Property(x => x.Nome).HasMaxLength(120).IsRequired();
             e.Property(x => x.Email).HasMaxLength(180).IsRequired();
             e.HasIndex(x => x.Email).IsUnique();
+            e.Property(x => x.ConviteHash).HasMaxLength(64);
+            e.HasIndex(x => x.ConviteHash).IsUnique();
+            e.Property(x => x.RecuperacaoHash).HasMaxLength(64);
+            e.Property(x => x.ConfirmacaoEmailHash).HasMaxLength(64);
+            e.Property(x => x.EmailPendente).HasMaxLength(180);
+            e.HasIndex(x => x.RecuperacaoHash).IsUnique();
+            e.HasIndex(x => x.ConfirmacaoEmailHash).IsUnique();
+            e.Property(x => x.Xmin).HasColumnName("xmin").HasColumnType("xid").ValueGeneratedOnAddOrUpdate().IsConcurrencyToken();
             e.Property(x => x.Telefone).HasMaxLength(20).IsRequired();
             e.Property(x => x.SenhaHash).HasMaxLength(500).IsRequired();
             e.Property(x => x.Papel).HasConversion<string>().HasMaxLength(20);
@@ -36,12 +44,14 @@ public sealed class BarberDbContext(DbContextOptions<BarberDbContext> options) :
         modelBuilder.Entity<Expediente>(e =>
         {
             e.ToTable("expedientes");
+            e.HasOne<Usuario>().WithMany().HasForeignKey(x => x.BarbeiroId).OnDelete(DeleteBehavior.Restrict);
             e.HasKey(x => x.Id);
         });
 
         modelBuilder.Entity<Bloqueio>(e =>
         {
             e.ToTable("bloqueios");
+            e.HasOne<Usuario>().WithMany().HasForeignKey(x => x.BarbeiroId).OnDelete(DeleteBehavior.Restrict);
             e.HasKey(x => x.Id);
             e.Property(x => x.Motivo).HasMaxLength(200);
         });
@@ -49,6 +59,7 @@ public sealed class BarberDbContext(DbContextOptions<BarberDbContext> options) :
         modelBuilder.Entity<Agendamento>(e =>
         {
             e.ToTable("agendamentos");
+            e.HasOne(x => x.Barbeiro).WithMany().HasForeignKey(x => x.BarbeiroId).OnDelete(DeleteBehavior.Restrict);
             e.HasKey(x => x.Id);
             e.Property(x => x.Status).HasConversion<string>().HasMaxLength(20);
             e.Property(x => x.Observacao).HasMaxLength(500);
